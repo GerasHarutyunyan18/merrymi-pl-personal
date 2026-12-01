@@ -2036,7 +2036,7 @@ const promoCodeEl = document.querySelector('[data-promo-code]');
 
 if (promoCopyButton && promoCodeEl) {
   promoCopyButton.addEventListener('click', async () => {
-    const code = promoCodeEl.textContent?.trim() || 'BLACK5';
+    const code = promoCodeEl.textContent?.trim() || 'ROK27';
 
     try {
       await navigator.clipboard.writeText(code);
@@ -2046,7 +2046,7 @@ if (promoCopyButton && promoCodeEl) {
         promoCopyButton.textContent = original;
       }, 1500);
     } catch (_error) {
-      promoCopyButton.textContent = 'Kod: BLACK5';
+      promoCopyButton.textContent = 'Kod: ROK27';
       window.setTimeout(() => {
         promoCopyButton.textContent = 'Skopiuj kod';
       }, 1500);
