@@ -956,7 +956,7 @@ function setupArrivalModal() {
           <a class="arrival-modal__cta arrival-modal__cta--primary" href="https://www.dbucha.com/products/jednorazowki-merrymi-panda-twins-40k-buchow">Kup Panda Twins 40K</a>
         </div>
         <div class="arrival-modal__image-wrap">
-          <img src="images/nowosc-merrymi.png" alt="Nowe modele MerryMi" loading="lazy">
+          <img src="${window.location.pathname.includes('/blog/') ? '../' : ''}images/nowosc-merrymi.png" alt="Nowe modele MerryMi" loading="lazy">
         </div>
       </div>
     `;
@@ -1728,6 +1728,8 @@ function getPageType(fileName = getCurrentFileName()) {
 }
 
 function getPageName() {
+  if (getPageType() === 'home') return 'Jednorazówki MerryMi';
+
   const selectors = [
     '.product-detail__content h1',
     '.product-detail__content h2',
@@ -1844,7 +1846,8 @@ function ensureMainHeading(pageName) {
     products: '.products-section .section-title h2',
     product: '.product-detail__content h2'
   };
-  const heading = document.querySelector(selectorMap[pageType] || '');
+  const headingSelector = selectorMap[pageType];
+  const heading = headingSelector ? document.querySelector(headingSelector) : null;
   if (heading) {
     replaceTag(heading, 'h1');
   }
@@ -2021,6 +2024,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
   const initialContext = buildPageContext();
   ensureMainHeading(initialContext.pageName);
+
+  // Blog articles define their own metadata (canonical, og:*), so leave it untouched.
+  if (initialContext.pageType === 'generic') {
+    normalizeImages();
+    return;
+  }
 
   const context = buildPageContext();
   const itemListEntries = getItemListEntries(context);
