@@ -74,7 +74,7 @@ function patchDbuchaBuyLinks() {
   const currentProductId = DETAIL_FILE_TO_PRODUCT_ID[pageFile] || '';
   const currentBuyHref = DBUCHA_PRODUCT_URLS[currentProductId];
   if (currentBuyHref) {
-    document.querySelectorAll('.product-detail .section-cta-strip__secondary, .variant-card__cta, .promo-banner__btn--secondary').forEach((anchor) => {
+    document.querySelectorAll('.product-detail .section-cta-strip__secondary, .variant-card__cta').forEach((anchor) => {
       applyBuyHref(anchor, currentBuyHref);
     });
   }
@@ -227,20 +227,23 @@ document.querySelectorAll('.desktop-nav a').forEach((link) => {
   }
 });
 
-function setupWholesaleModal() {
-  const desktopNavs = Array.from(document.querySelectorAll('.desktop-nav'));
-  const mobileNavInners = Array.from(document.querySelectorAll('.mobile-nav__inner'));
-  if (!desktopNavs.length && !mobileNavInners.length) return;
+function setupBuyNowLinks() {
+  const addBuyLink = (parent, className) => {
+    if (parent.querySelector(`.${className}`)) return;
+    const link = document.createElement('a');
+    link.className = className;
+    link.href = 'https://www.dbucha.com/collections/merrymi-jednorazowki';
+    link.textContent = 'Kup Teraz';
+    parent.appendChild(link);
+  };
 
-  desktopNavs.forEach((nav) => {
-    if (nav.querySelector('[data-open-wholesale]')) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'nav-wholesale-btn';
-    button.setAttribute('data-open-wholesale', '');
-    button.innerHTML = 'Kup Hurt';
-    nav.appendChild(button);
-  });
+  document.querySelectorAll('.desktop-nav').forEach((nav) => addBuyLink(nav, 'nav-buy-btn'));
+  document.querySelectorAll('.mobile-nav__inner').forEach((inner) => addBuyLink(inner, 'mobile-buy-btn'));
+}
+
+function setupWholesaleModal() {
+  const mobileNavInners = Array.from(document.querySelectorAll('.mobile-nav__inner'));
+  if (!mobileNavInners.length) return;
 
   mobileNavInners.forEach((inner) => {
     if (inner.querySelector('[data-open-wholesale]')) return;
@@ -317,6 +320,7 @@ function setupWholesaleModal() {
   });
 }
 
+setupBuyNowLinks();
 setupWholesaleModal();
 
 // Logo intro: on entering the site the old logo is "enchanted" into the new one.
@@ -921,7 +925,12 @@ function castLogoSpell(link, oldImg, newImg) {
 
 setupLogoIntro();
 
+// "GRATULACJE" popup (Mecha X / Panda Twins). Switched off for now; set to true to bring it back.
+const SHOW_ARRIVAL_MODAL = false;
+
 function setupArrivalModal() {
+  if (!SHOW_ARRIVAL_MODAL) return;
+
   const isHomepage =
     window.location.pathname === '/' ||
     window.location.pathname.endsWith('/index.html') ||
@@ -1095,10 +1104,6 @@ if (heroSlider) {
       dot.classList.toggle('is-active', dotIndex === currentIndex);
       dot.setAttribute('aria-current', dotIndex === currentIndex ? 'true' : 'false');
     });
-
-    const activeSlide = slides[currentIndex];
-    heroSlider.classList.toggle('hero-slider--plain-active', activeSlide?.classList.contains('hero-slide--plain'));
-    heroSlider.classList.toggle('hero-slider--launch-active', activeSlide?.classList.contains('hero-slide--plain-launch'));
   };
 
   slides.forEach((_, index) => {
@@ -2046,18 +2051,18 @@ const promoCodeEl = document.querySelector('[data-promo-code]');
 if (promoCopyButton && promoCodeEl) {
   promoCopyButton.addEventListener('click', async () => {
     const code = promoCodeEl.textContent?.trim() || 'ROK27';
+    const original = 'Skopiuj';
 
     try {
       await navigator.clipboard.writeText(code);
-      const original = promoCopyButton.textContent;
       promoCopyButton.textContent = 'Skopiowano';
       window.setTimeout(() => {
         promoCopyButton.textContent = original;
       }, 1500);
     } catch (_error) {
-      promoCopyButton.textContent = 'Kod: ROK27';
+      promoCopyButton.textContent = `Kod: ${code}`;
       window.setTimeout(() => {
-        promoCopyButton.textContent = 'Skopiuj kod';
+        promoCopyButton.textContent = original;
       }, 1500);
     }
   });
