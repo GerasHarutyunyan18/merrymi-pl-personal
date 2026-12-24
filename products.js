@@ -4,7 +4,7 @@ const PRODUCTS = [
     name: 'MerryMi Blade Max 90K',
     family: 'BLADE',
     image: 'images/merrymi-blade-max-90k.jpg',
-    description: 'MerryMi Blade Max 90K to najnowsza, mocno ulepszona wersja serii Blade z 2% nikotyny (20 mg/ml) i wydajnością do 90 000 buchów w trybie ECO. Urządzenie łączy zbiornik 28 ml, akumulator 1150 mAh z ładowaniem USB-C, grzałkę Dual Mesh, 4 tryby mocy oraz technologię Flavor-Lock, która chroni smak od pierwszego do ostatniego bucha. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
+    description: 'MerryMi Blade Max 90K to najnowsza, mocno ulepszona wersja serii Blade z 5% nikotyny (50 mg/ml) i wydajnością do 90 000 buchów w trybie ECO. Urządzenie łączy zbiornik 28 ml, akumulator 1150 mAh z ładowaniem USB-C, grzałkę Dual Mesh, 4 tryby mocy oraz technologię Flavor-Lock, która chroni smak od pierwszego do ostatniego bucha. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
     variants: [
       { name: '🫐 Crazy Blueberry', image: 'variant-images/merrymi-blade-max-90k/Crazy-Blueberry.jpg' },
       { name: '🍒 Fizzy Cherry', image: 'variant-images/merrymi-blade-max-90k/Fizzy-Cherry.jpg' },

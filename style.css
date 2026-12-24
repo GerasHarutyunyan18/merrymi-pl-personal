@@ -151,6 +151,15 @@ summary:focus-visible {
   color: #1b1b1b;
 }
 
+.promo-code__logo {
+  display: inline-block;
+  width: 50px;
+  height: auto;
+  margin-left: 2px;
+  vertical-align: middle;
+  mix-blend-mode: multiply; /* hides the white logo background */
+}
+
 .promo-code__code {
   font-size: 15px;
   font-weight: 900;
@@ -4733,5 +4742,28 @@ body.modal-open {
 @media (max-width: 767px) {
   .hero-slide.hero-float--blade h2 {
     font-size: clamp(38px, 12.4vw, 60px);
+  }
+}
+
+/* Promo code on phones: text and logo on top, code and button below */
+@media (max-width: 599px) {
+  .promo-code {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 6px;
+  }
+
+  .product-detail__content .promo-code__text {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .promo-code__code {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  .promo-code__copy {
+    flex: 1 1 0;
   }
 }
