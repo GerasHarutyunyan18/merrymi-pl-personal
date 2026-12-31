@@ -4767,3 +4767,125 @@ body.modal-open {
     flex: 1 1 0;
   }
 }
+
+/* Winter decoration (switched on and off by SHOW_SNOW in script.js) */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall__flake {
+  position: absolute;
+  top: -40px;
+  animation: snow-fall linear infinite;
+}
+
+.snowfall__sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: snow-sway ease-in-out infinite alternate;
+}
+
+.snowfall__sway svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.snowfall__dot {
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(calc(100vh + 80px));
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    transform: translateX(-16px) rotate(-50deg);
+  }
+  to {
+    transform: translateX(16px) rotate(50deg);
+  }
+}
+
+@keyframes snowy-shine {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+/* The snow sticks out of the button, so the shine stays inside by itself instead of being cut off */
+.is-snowy.is-snowy.is-snowy {
+  position: relative;
+  overflow: visible;
+}
+
+.is-snowy.is-snowy.is-snowy::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.54) 50%, transparent 65%) 130% 0 / 250% 100% no-repeat;
+  transform: none;
+  transition: background-position 420ms ease;
+}
+
+.is-snowy.is-snowy.is-snowy:hover::before {
+  background-position: -60% 0;
+}
+
+.is-snowy.nav-buy-btn.nav-buy-btn::before,
+.is-snowy.mobile-buy-btn.mobile-buy-btn::before {
+  animation: snowy-shine 2.8s linear infinite;
+}
+
+.btn-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.btn-snow::before,
+.btn-snow::after {
+  content: "";
+  position: absolute;
+  background: center / 100% 100% no-repeat;
+}
+
+.btn-snow::before {
+  top: -23%;
+  left: 24%;
+  height: 34%;
+  aspect-ratio: 24 / 14;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='.35' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23d6e4f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%23c3d4e8' stroke-width='.7' d='M1 9C0 5 4 3 7 4C9 0 15 0 17 4C21 3 24 6 23 9C23 11 20 11 19 10C18 13 15 13 14 10C11 12 8 12 7 10C5 12 1 11 1 9Z'/%3E%3C/svg%3E");
+}
+
+.btn-snow::after {
+  top: -21%;
+  right: -3px;
+  height: 77%;
+  aspect-ratio: 46 / 31;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='.35' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23d6e4f3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' stroke='%23c3d4e8' stroke-width='.7' d='M1 9C2 4 8 5 11 5C14 0 21 1 25 3C32 3 38 8 41 14C44 18 45 23 44 27C43 30 40 29 40 25C39 20 36 18 34 17C33 21 30 20 29 16C25 13 22 14 20 13C19 17 15 17 14 13C10 12 4 13 1 9Z'/%3E%3C/svg%3E");
+}
+
+/* Small header button: a smaller cap keeps the last letter readable */
+.nav-buy-btn .btn-snow::after {
+  top: -17%;
+  height: 58%;
+}

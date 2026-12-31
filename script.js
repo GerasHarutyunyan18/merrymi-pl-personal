@@ -2067,3 +2067,81 @@ if (promoCopyButton && promoCodeEl) {
     }
   });
 }
+
+// Winter decoration: falling snow and snow caps on the buy buttons.
+// Set SHOW_SNOW to false to switch it off after the season (the code can stay).
+const SHOW_SNOW = true;
+const SNOWY_BUTTONS = [
+  '.nav-buy-btn',
+  '.mobile-buy-btn',
+  '.hero-slide__cta',
+  '.launch-spotlight__cta',
+  '.brand-slogan__cta--primary',
+  '.products-grid .cta-secondary-link',
+  '.catalog-card__actions .section-cta-strip__secondary',
+  '.product-detail .section-cta-strip__secondary',
+  '.section-cta-strip--bottom .section-cta-strip__primary',
+  '.blog-cta .section-cta-strip__primary',
+  '.variant-card__cta',
+  '.wholesale-modal__order'
+].join(',');
+
+function addSnowCaps() {
+  document.querySelectorAll(SNOWY_BUTTONS).forEach((button) => {
+    if (button.querySelector('.btn-snow')) return;
+    const snow = document.createElement('span');
+    snow.className = 'btn-snow';
+    snow.setAttribute('aria-hidden', 'true');
+    button.classList.add('is-snowy');
+    button.appendChild(snow);
+  });
+}
+
+function setupSnow() {
+  if (!SHOW_SNOW) return;
+
+  addSnowCaps();
+  // Product lists are rendered later and again after filtering, so new buttons get snow too.
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      addSnowCaps();
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const arm = '<path d="M12 12V1.5M12 5.5 9 3M12 5.5 15 3M12 8.8 9.8 7M12 8.8 14.2 7"/>';
+  const flakeSvg = `<svg viewBox="0 0 24 24">${[0, 60, 120, 180, 240, 300]
+    .map((angle) => `<g transform="rotate(${angle} 12 12)">${arm}</g>`).join('')}</svg>`;
+  const colors = ['#9db8dc', '#f2948b', '#9db8dc', '#ffffff'];
+
+  const layer = document.createElement('div');
+  layer.className = 'snowfall';
+  layer.setAttribute('aria-hidden', 'true');
+
+  const count = window.innerWidth < 768 ? 16 : 32;
+  for (let i = 0; i < count; i += 1) {
+    const isDot = i % 4 === 3;
+    const size = isDot ? random(5, 9) : random(14, 30);
+    const duration = random(11, 22);
+    const flake = document.createElement('span');
+    flake.className = 'snowfall__flake';
+    flake.style.cssText = `left:${((i + Math.random()) / count) * 100}%;width:${size}px;height:${size}px;`
+      + `color:${colors[Math.floor(Math.random() * colors.length)]};opacity:${random(0.5, 0.9)};`
+      + `animation-duration:${duration}s;animation-delay:${-random(0, duration)}s`;
+    const inner = document.createElement('span');
+    inner.className = isDot ? 'snowfall__sway snowfall__dot' : 'snowfall__sway';
+    inner.style.animationDuration = `${random(3, 6)}s`;
+    if (!isDot) inner.innerHTML = flakeSvg;
+    flake.appendChild(inner);
+    layer.appendChild(flake);
+  }
+  document.body.appendChild(layer);
+}
+
+setupSnow();

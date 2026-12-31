@@ -54,6 +54,49 @@ const PRODUCTS = [
     ]
   },
   {
+    id: 'panda-twins-40k',
+    name: 'MerryMi Panda Twins 40K',
+    family: 'PANDA',
+    image: 'images/jednorazowki-merrymi-produkt-panda-twins-40k.jpg',
+    description: 'MerryMi Panda Twins 40K to model 5% nikotyny z bardzo długim czasem pracy i wydajnością do 40 000 buchów. Urządzenie wyróżnia się nowoczesną konstrukcją, wysokim komfortem użytkowania oraz ciekawymi duetami smaków w jednym produkcie. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
+    variants: [
+      { name: '🍏 Green Apple + 🍇 Grape Slush', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-green-apple-grape-slush-alt.png' },
+      { name: '🍒 Cherry Cola + ⚡ Jager Red Energy', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blue-razz-ice-love-66.png' },
+      { name: '🍓 Prime Strawberry + 🫐 Crazy Blueberry', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-prime-strawberry-crazy-blueberry.png' },
+      { name: '🥝 Kiwi Passion Fruit Guava + 🫐 Mix Berries', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-kiwi-passion-fruit-guava-mix-berries.png' },
+      { name: '🍑 Peach Melon Ice + 🍑 Peach Guava', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blackberry-cherry-dragon-fruit-ice.png' },
+      { name: '🫐 Blue Razz Ice + ❤️ Love 66', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blue-razz-ice-love-66-alt.png' },
+      { name: '🍒 Blackberry Cherry + 🐉 Dragon Fruit Ice', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blackberry-cherry-dragon-fruit-ice-alt.png' },
+      { name: '🍋 Lemon Lime + 🩷 Pink Lemonade', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-green-apple-grape-slush.png' },
+      { name: '🥝 Feijoa + 🍊 Orange Kiwi Ice', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-feijoa-orange-kiwi-ice.png' },
+      { name: '🍉 Watermelon Ice + 🍊 Grapefruit Refresher', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-watermelon-ice-grapefruit-refresher.png' }
+    ]
+  },
+  {
+    id: 'mecha-x-28k',
+    name: 'MerryMi Mecha X 36K',
+    family: 'MECHA',
+    image: 'images/jednorazowki-merrymi-produkt-mecha-x-28k.jpg',
+    description: 'MerryMi Mecha X 36K to nowoczesna jednorazówka 3% nikotyny z wydajnością do 36 000 buchów w trybie normalnym oraz do 30 000 buchów w trybie turbo. Model został stworzony dla użytkowników, którzy oczekują mocnego uderzenia smaku, długiego działania i szerokiego wyboru wariantów aromatycznych. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
+    variants: [
+      { name: '🫐 Crazy Blueberry', image: 'variant-images/merrymi-mecha-x-28k/Crazy-Blueberry.jpg' },
+      { name: '🐉 Dragon Fruit Ice', image: 'variant-images/merrymi-mecha-x-28k/Dragon-Fruit-Ice.jpg' },
+      { name: '🍇 Grape Ice', image: 'variant-images/merrymi-mecha-x-28k/Grape-Ice.jpg' },
+      { name: '🍊 Grapefruit Refresher', image: 'variant-images/merrymi-mecha-x-28k/Grapefruit-Refresher.jpg' },
+      { name: '🥝 Kiwi Passionfruit Guava', image: 'variant-images/merrymi-mecha-x-28k/Kiwi-Passionfruit-Guava.jpg' },
+      { name: '🍋 Lime Apple Mint', image: 'variant-images/merrymi-mecha-x-28k/Lime-Apple-Mint.jpg' },
+      { name: '🍋 Lime Lemongrass', image: 'variant-images/merrymi-mecha-x-28k/Lime-Lemongrass.jpg' },
+      { name: '🌴 Miami Mint', image: 'variant-images/merrymi-mecha-x-28k/Miami-Mint.jpg' },
+      { name: '🍑 Peach Guava', image: 'variant-images/merrymi-mecha-x-28k/Peach-Guava.jpg' },
+      { name: '🩷 Pink Lemonade', image: 'variant-images/merrymi-mecha-x-28k/Pink-Lemonade.jpg' },
+      { name: '🍋 Sour Lemon Mojito', image: 'variant-images/merrymi-mecha-x-28k/Sour-Lemon-Mojito.jpg' },
+      { name: '🍓 Sour Strawberry Daiquiri', image: 'variant-images/merrymi-mecha-x-28k/Sour-Strawberry-Daiquiri.jpg' },
+      { name: '🍓 Strawberry Kiwi', image: 'variant-images/merrymi-mecha-x-28k/Strawberry-Kiwi.jpg' },
+      { name: '🍉 Watermelon Ice', image: 'variant-images/merrymi-mecha-x-28k/Watermelon-Ice.jpg' },
+      { name: '⚡ Wicks', image: 'variant-images/merrymi-mecha-x-28k/Wicks.jpg' }
+    ]
+  },
+  {
     id: 'blade-30k',
     name: 'MerryMi Blade 30K',
     family: 'BLADE',
@@ -92,49 +135,6 @@ const PRODUCTS = [
       { name: '🔥 Summer Flame', image: 'variant-images/merrymi-blade-30k/Summer-Flame.png' },
       { name: '🥤 Vimto', image: 'variant-images/merrymi-blade-30k/Vimto.jpg' },
       { name: '🍉 Watermelon Ice', image: 'variant-images/merrymi-blade-30k/Watermelon-Ice.png' }
-    ]
-  },
-  {
-    id: 'mecha-x-28k',
-    name: 'MerryMi Mecha X 36K',
-    family: 'MECHA',
-    image: 'images/jednorazowki-merrymi-produkt-mecha-x-28k.jpg',
-    description: 'MerryMi Mecha X 36K to nowoczesna jednorazówka 3% nikotyny z wydajnością do 36 000 buchów w trybie normalnym oraz do 30 000 buchów w trybie turbo. Model został stworzony dla użytkowników, którzy oczekują mocnego uderzenia smaku, długiego działania i szerokiego wyboru wariantów aromatycznych. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
-    variants: [
-      { name: '🫐 Crazy Blueberry', image: 'variant-images/merrymi-mecha-x-28k/Crazy-Blueberry.jpg' },
-      { name: '🐉 Dragon Fruit Ice', image: 'variant-images/merrymi-mecha-x-28k/Dragon-Fruit-Ice.jpg' },
-      { name: '🍇 Grape Ice', image: 'variant-images/merrymi-mecha-x-28k/Grape-Ice.jpg' },
-      { name: '🍊 Grapefruit Refresher', image: 'variant-images/merrymi-mecha-x-28k/Grapefruit-Refresher.jpg' },
-      { name: '🥝 Kiwi Passionfruit Guava', image: 'variant-images/merrymi-mecha-x-28k/Kiwi-Passionfruit-Guava.jpg' },
-      { name: '🍋 Lime Apple Mint', image: 'variant-images/merrymi-mecha-x-28k/Lime-Apple-Mint.jpg' },
-      { name: '🍋 Lime Lemongrass', image: 'variant-images/merrymi-mecha-x-28k/Lime-Lemongrass.jpg' },
-      { name: '🌴 Miami Mint', image: 'variant-images/merrymi-mecha-x-28k/Miami-Mint.jpg' },
-      { name: '🍑 Peach Guava', image: 'variant-images/merrymi-mecha-x-28k/Peach-Guava.jpg' },
-      { name: '🩷 Pink Lemonade', image: 'variant-images/merrymi-mecha-x-28k/Pink-Lemonade.jpg' },
-      { name: '🍋 Sour Lemon Mojito', image: 'variant-images/merrymi-mecha-x-28k/Sour-Lemon-Mojito.jpg' },
-      { name: '🍓 Sour Strawberry Daiquiri', image: 'variant-images/merrymi-mecha-x-28k/Sour-Strawberry-Daiquiri.jpg' },
-      { name: '🍓 Strawberry Kiwi', image: 'variant-images/merrymi-mecha-x-28k/Strawberry-Kiwi.jpg' },
-      { name: '🍉 Watermelon Ice', image: 'variant-images/merrymi-mecha-x-28k/Watermelon-Ice.jpg' },
-      { name: '⚡ Wicks', image: 'variant-images/merrymi-mecha-x-28k/Wicks.jpg' }
-    ]
-  },
-  {
-    id: 'panda-twins-40k',
-    name: 'MerryMi Panda Twins 40K',
-    family: 'PANDA',
-    image: 'images/jednorazowki-merrymi-produkt-panda-twins-40k.jpg',
-    description: 'MerryMi Panda Twins 40K to model 5% nikotyny z bardzo długim czasem pracy i wydajnością do 40 000 buchów. Urządzenie wyróżnia się nowoczesną konstrukcją, wysokim komfortem użytkowania oraz ciekawymi duetami smaków w jednym produkcie. To jednorazówka premium oraz e papieros dla osób, które wybierają jednorazówki i e papierosy jednorazowe.',
-    variants: [
-      { name: '🍏 Green Apple + 🍇 Grape Slush', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-green-apple-grape-slush-alt.png' },
-      { name: '🍒 Cherry Cola + ⚡ Jager Red Energy', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blue-razz-ice-love-66.png' },
-      { name: '🍓 Prime Strawberry + 🫐 Crazy Blueberry', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-prime-strawberry-crazy-blueberry.png' },
-      { name: '🥝 Kiwi Passion Fruit Guava + 🫐 Mix Berries', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-kiwi-passion-fruit-guava-mix-berries.png' },
-      { name: '🍑 Peach Melon Ice + 🍑 Peach Guava', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blackberry-cherry-dragon-fruit-ice.png' },
-      { name: '🫐 Blue Razz Ice + ❤️ Love 66', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blue-razz-ice-love-66-alt.png' },
-      { name: '🍒 Blackberry Cherry + 🐉 Dragon Fruit Ice', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-blackberry-cherry-dragon-fruit-ice-alt.png' },
-      { name: '🍋 Lemon Lime + 🩷 Pink Lemonade', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-green-apple-grape-slush.png' },
-      { name: '🥝 Feijoa + 🍊 Orange Kiwi Ice', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-feijoa-orange-kiwi-ice.png' },
-      { name: '🍉 Watermelon Ice + 🍊 Grapefruit Refresher', image: 'variant-images/merrymi-panda-twins-40k/jednorazowki-merrymi-panda-twins-40k-watermelon-ice-grapefruit-refresher.png' }
     ]
   },
   {
